@@ -49,11 +49,36 @@ certutil -hashfile 攒劲柳师3D_v1.0.0.exe SHA256
 - 右键：打开菜单
 - 「退出」或「请柳师回家」：推门离开并退出程序
 
+## 从源码构建
+
+源码在 [`src/`](src/)，C# / WPF（.NET Framework 4.x），没有外部依赖：
+
+- 用 Visual Studio 打开 [`src/solution.sln`](src/solution.sln)（安装「.NET 桌面开发」工作负载），选 Release 生成；
+- 或者直接用 MSBuild 命令行：
+
+```powershell
+msbuild src\solution.sln /p:Configuration=Release
+```
+
+生成结果在 `src\攒劲柳师3D_v1.0.0\bin\Release\攒劲柳师3D_v1.0.0.exe`。
+
+源码结构：
+
+| 文件 | 说明 |
+| --- | --- |
+| `DesktopPetWindow.cs` | 主窗口：气泡台词、点击/拖拽、右键菜单、打盹/伸懒腰/推门退出 |
+| `MasterModel3D.cs` | 柳师的 3D 模型与姿态动画（程序化生成） |
+| `ExitGateVisual.cs` | 退出时的推门动画 |
+| `ResourceStore.cs` | 读取内嵌语音、台词与图标 |
+| `App.cs` | 程序入口 |
+| `Properties/Resources.resx` | 31 段语音 + 告别语音 + 图标 + 全部台词文本 |
+
 ## 文件说明
 
 ```
 assets/    图标与运行截图
 dist/      可执行程序与 SHA-256 校验值
+src/       源代码（Visual Studio 解决方案）
 README.md
 ```
 
@@ -63,5 +88,5 @@ README.md
 
 ## 说明
 
-- 本仓库目前只收录了编译好的可执行程序，暂未附带源代码。
+- 源码由 v1.0.0 可执行程序反编译还原整理而来，已去掉反编译标记，可正常编译，行为与原版一致。
 - 「攒劲柳师」为个人趣味项目，形象与语音均为自制内容。
